@@ -1,0 +1,289 @@
+{
+	"info": {
+		"_postman_id": "fa8de8be-7a3a-4784-8544-a3ffa4f306e7",
+		"name": "StudentCollection",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "25301395",
+		"_collection_link": "https://www.postman.com/navigation-geoscientist-70592690/workspace/mynewworkspace/collection/25301395-fa8de8be-7a3a-4784-8544-a3ffa4f306e7?action=share&source=collection_link&creator=25301395"
+	},
+	"item": [
+		{
+			"name": "PostReq",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Successful Post request\" , () => {\r",
+							"    pm.expect(pm.response.code).to.be.oneOf([200,201,202]);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Successful Status created\" , () => {\r",
+							"    pm.response.to.have.status(\"Created\");\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Header created\" , () => {\r",
+							"    pm.response.to.have.header(\"Content-Type\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n      \"name\": \"sing harman punjabi\",\r\n      \"location\": \"Punjab\",\r\n      \"phone\": \"9124244388\",\r\n      \"course\": [\r\n        \"javaScript\",\r\n        \"Python\"\r\n      ]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/Student",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"Student"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GetRequest",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\" , () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Successful get request\" , () => {\r",
+							"    pm.expect(pm.response.code).to.be.oneOf([200,201,202]);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Header created\" , () => {\r",
+							"    pm.response.to.have.header(\"Content-Type\");\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Content-Type header is application/json\" , () => {\r",
+							"    pm.expect(pm.response.headers.get('Content-Type')).to.eql('application/json; charset=utf-8');\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response time is less than 200ms\",()=> {\r",
+							"\tpm.expect(pm.response.responseTime).to.be.below(3000);\r",
+							"})\r",
+							"\r",
+							"const jsonData=pm.response.json();\r",
+							"pm.test(\"Test data type of the response\", ()=> {\r",
+							"  pm.expect(jsonData).to.be.an(\"object\");\r",
+							"\tpm.expect(jsonData.name).to.be.a(\"string\");\r",
+							"\tpm.expect(jsonData.location).to.be.a(\"string\");\r",
+							"  pm.expect(jsonData.id).to.be.a(\"number\");\r",
+							"\tpm.expect(jsonData.course).to.be.an(\"array\");\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Values in the response body\",()=> {\r",
+							"    var jsonData=pm.response.json();\r",
+							"    pm.expect(jsonData.id).to.eql(1);\r",
+							"    pm.expect(jsonData.name).to.eql(\"Kae\");\r",
+							"    pm.expect(jsonData.location).to.eql(\"India\");\r",
+							"    pm.expect(jsonData.phone).to.eql(\"9123244345\");\r",
+							"    pm.expect(jsonData.course[0]).to.eql(\"java\");\r",
+							"    pm.expect(jsonData.course[1]).to.eql(\"selenium\");\r",
+							"});\r",
+							"//test array contains in body \r",
+							"pm.test(\"Array properties\",()=> {\r",
+							"    //check the single value includes in array\r",
+							"\tpm.expect(jsonData.course).to.include(\"java\");\r",
+							"    //check the multiple valuses in array\r",
+							"\tpm.expect(jsonData.course).to.have.members([\"java\",\"selenium\"]);\r",
+							"});\r",
+							"\r",
+							"var Schema={\r",
+							"  \"$schema\": \"http://json-schema.org/draft-04/schema#\",\r",
+							"  \"type\": \"object\",\r",
+							"  \"properties\": {\r",
+							"    \"id\": {\r",
+							"      \"type\": \"integer\"\r",
+							"    },\r",
+							"    \"name\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"location\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"phone\": {\r",
+							"      \"type\": \"string\"\r",
+							"    },\r",
+							"    \"course\": {\r",
+							"      \"type\": \"array\",\r",
+							"      \"items\": [\r",
+							"        {\r",
+							"          \"type\": \"string\"\r",
+							"        },\r",
+							"        {\r",
+							"          \"type\": \"string\"\r",
+							"        }\r",
+							"      ]\r",
+							"    }\r",
+							"  },\r",
+							"  \"required\": [\r",
+							"    \"id\",\r",
+							"    \"name\",\r",
+							"    \"location\",\r",
+							"    \"phone\",\r",
+							"    \"course\"\r",
+							"  ]\r",
+							"};\r",
+							"\r",
+							"console.log(\"pre-request script at request level\");\r",
+							"\r",
+							"pm.test(\"Schema Validated\",()=>{\r",
+							"\tpm.expect(tv4.validate(jsonData,Schema)).to.be.true;\r",
+							"})\r",
+							"\r",
+							"pm.globals.unset(\"userid_global\");"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"pm.variables.set(\"url_local\",\"http://localhost:3000\");\r",
+							"pm.globals.set(\"userid_global\",\"1\");\r",
+							"console.log(\"pre-request script at request level\");"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{url_local}}/Student/{{userid_global}}",
+					"host": [
+						"{{url_local}}"
+					],
+					"path": [
+						"Student",
+						"{{userid_global}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "PutReq",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n      \"name\": \"Xmen\",\r\n      \"location\": \"India\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{url_collection}}/Student/4",
+					"host": [
+						"{{url_collection}}"
+					],
+					"path": [
+						"Student",
+						"4"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete req",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"//variables\r",
+							"pm.variables.set(\"url_local\",\"http://localhost:3000\");"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{url_local}}/Student/3",
+					"host": [
+						"{{url_local}}"
+					],
+					"path": [
+						"Student",
+						"3"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					"console.log(\"pre-request script at collection level\");"
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					"console.log(\"test-request script at collection level\");"
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "url_collection",
+			"value": "http://localhost:3000",
+			"type": "string"
+		}
+	]
+}
